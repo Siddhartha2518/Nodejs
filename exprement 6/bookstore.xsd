@@ -1,0 +1,54 @@
+xml 
+<?xml version="1.0" encoding="UTF-8"?> 
+<!-- 
+  XSD (XML Schema Definition) for Bookstore XML 
+  Purpose: Validate both structure AND data types (decimal, date, etc.) --> 
+ 
+<!-- Root of every XSD file --> 
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"> 
+    <!-- Define the root element of the XML document: <bookstore> --> 
+    <xs:element name="bookstore"> 
+ 
+        <!-- complexType means: this element contains child elements/attributes (not just text) --> 
+        <xs:complexType> 
+ 
+            <!-- sequence means: child elements must appear in the exact order listed --> 
+            <xs:sequence> 
+ 
+                <!-- <book> element can occur many times inside <bookstore> --> 
+ 
+                <!-- maxOccurs="unbounded" = unlimited number of <book> elements --> 
+                <xs:element name="book" maxOccurs="unbounded"> 
+ 
+                    <xs:complexType> 
+                        <xs:sequence> 
+ 
+                            <!-- title is text --> 
+                            <xs:element name="title" type="xs:string" /> 
+ 
+                            <!-- author is text --> 
+                            <xs:element name="author" type="xs:string" /> 
+ 
+                            <!-- genre is text --> 
+                            <xs:element name="genre" type="xs:string" /> 
+ 
+                            <!-- price is decimal number (example: 45.50, 40.00) --> 
+                            <xs:element name="price" type="xs:decimal" /> 
+ 
+                            <!-- publish_date must follow YYYY-MM-DD (example: 2018-01-06) --> 
+                            <xs:element name="publish_date" type="xs:date" /> 
+ 
+                        </xs:sequence> 
+ 
+                        <!-- id attribute is required on every <book> --> 
+                        <!-- type xs:string is allowed; if you want stricter uniqueness, you can use 
+                        xs:ID --> 
+                        <xs:attribute name="id" type="xs:string" use="required" /> 
+ 
+                    </xs:complexType> 
+                </xs:element> 
+ 
+            </xs:sequence> 
+        </xs:complexType> 
+    </xs:element> 
+</xs:schema> 

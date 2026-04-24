@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!-- XML declaration: version + character encoding used in this file --> 
+<!DOCTYPE bookstore SYSTEM "bookstore1.dtd"> 
+<!-- DOCTYPE links this XML with an external DTD file named bookstore1.dtd 
+     DTD validates structure (which elements/attributes are allowed and in what order) --> 
+ 
+<!-- Root element: Every XML document must have exactly ONE root element --> 
+<bookstore> 
+ 
+Ace Engineering College Department of Computer Science and Engineering 
+ 
+80 
+ 
+    <!-- Each <book> represents one book record in the bookstore --> 
+    <!-- Attribute id is an identifier (often required by DTD/XSD) --> 
+    <book id="B001"> 
+ 
+        <!-- Child elements of <book> (these are the fields of the record) --> 
+ 
+        <title>Effective Java</title> 
+        <!-- title: Name of the book --> 
+ 
+        <author>Joshua Bloch</author> 
+        <!-- author: Person who wrote the book --> 
+ 
+        <genre>Programming</genre> 
+        <!-- genre: Category of book --> 
+ 
+        <price>45.50</price> 
+        <!-- price: Book price (text here; XSD can enforce decimal type) --> 
+ 
+        <publish_date>2018-01-06</publish_date> 
+        <!-- publish_date: Date in YYYY-MM-DD format (XSD can enforce xs:date) --> 
+ 
+    </book> 
+ 
+    <!-- Second book entry --> 
+    <book id="B002"> 
+ 
+        <title>Clean Code</title> 
+        <author>Robert C. Martin</author> 
+        <genre>Programming</genre> 
+        <price>40.00</price> 
+        <publish_date>2008-08-01</publish_date> 
+ 
+    </book> 
+ 
+    <!-- You can add more <book> entries in the same format --> 
+ 
+</bookstore> 
+<!-- End of root element → 

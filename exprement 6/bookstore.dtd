@@ -1,0 +1,30 @@
+<!-- 
+  DTD for Bookstore XML 
+  Purpose: Define the allowed structure (elements, order, and attributes) --> 
+Ace Engineering College Department of Computer Science and Engineering 
+ 
+81 
+ 
+ 
+<!-- Root element must be <bookstore> and it must contain ONE or MORE <book> elements --> 
+<!ELEMENT bookstore (book+)> 
+ 
+<!-- Each <book> must contain these child elements in the EXACT order shown: 
+     title → author → genre → price → publish_date --> 
+<!ELEMENT book (title, author, genre, price, publish_date)> 
+ 
+<!-- Attribute rule for <book>: 
+     id is REQUIRED and must be of type ID (unique within the XML document) --> 
+<!ATTLIST book id ID #REQUIRED> 
+ 
+<!-- Leaf elements: 
+     #PCDATA means "Parsed Character Data" (normal text content) --> 
+<!ELEMENT title (#PCDATA)> 
+<!ELEMENT author (#PCDATA)> 
+<!ELEMENT genre (#PCDATA)> 
+<!ELEMENT price (#PCDATA)> 
+<!ELEMENT publish_date (#PCDATA)> 
+ 
+<!-- Notes: 
+  - DTD checks structure/order and required attributes. 
+  - DTD does NOT enforce datatypes like decimal/date (that is done by XSD). -- 
